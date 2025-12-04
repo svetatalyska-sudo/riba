@@ -1,0 +1,978 @@
+/* Сброс стилей и базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Фестивальные цвета */
+    --primary-blue: #1a5f7a;
+    --secondary-blue: #57c5b6;
+    --accent-yellow: #ffcc00;
+    --accent-orange: #ff7a45;
+    --accent-pink: #ff6b8b;
+    --accent-purple: #9d4edd;
+    --light-bg: #f8f9fa;
+    --dark-bg: #0a2647;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-image: 
+        radial-gradient(circle at 5% 10%, rgba(255, 204, 0, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 95% 90%, rgba(87, 197, 182, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 50% 50%, rgba(157, 78, 221, 0.03) 0%, transparent 50%);
+}
+
+/* Плавная прокрутка */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Хедер - Фестивальный стиль */
+.main-header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+    border-bottom: 4px solid transparent;
+    border-image: linear-gradient(90deg, 
+        var(--accent-yellow), 
+        var(--accent-orange), 
+        var(--accent-pink), 
+        var(--accent-purple)) 1;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Логотип с анимацией */
+.logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--text-light);
+    text-decoration: none;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent);
+    transition: left 0.7s;
+}
+
+.logo:hover::before {
+    left: 100%;
+}
+
+.logo:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.logo span {
+    background: linear-gradient(45deg, 
+        var(--accent-yellow), 
+        var(--accent-orange), 
+        var(--accent-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow 3s infinite linear;
+}
+
+@keyframes rainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Навигация - Фестивальные кнопки */
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    backdrop-filter: blur(5px);
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.nav-link:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue);
+    border-color: var(--accent-yellow);
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(255, 204, 0, 0.4);
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, 
+        var(--accent-orange), 
+        var(--accent-pink));
+    color: white;
+    border-color: white;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Основной контент */
+.main-content {
+    margin-top: 100px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 2rem;
+}
+
+/* Секции */
+.page-section {
+    min-height: 100vh;
+    padding: 6rem 0;
+    scroll-margin-top: 100px;
+    position: relative;
+}
+
+/* Анимация появления секций */
+.page-section {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+.page-section:nth-child(1) { animation-delay: 0.1s; }
+.page-section:nth-child(2) { animation-delay: 0.3s; }
+.page-section:nth-child(3) { animation-delay: 0.5s; }
+.page-section:nth-child(4) { animation-delay: 0.7s; }
+.page-section:nth-child(5) { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Герой-секция с фестивальным дизайном */
+.hero-section {
+    text-align: center;
+    padding: 8rem 2rem;
+    background: linear-gradient(135deg, 
+        rgba(26, 95, 122, 0.1) 0%, 
+        rgba(87, 197, 182, 0.2) 50%, 
+        rgba(255, 204, 0, 0.1) 100%);
+    border-radius: 40px;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid transparent;
+    background-clip: padding-box;
+    border-image: linear-gradient(45deg, 
+        var(--accent-yellow), 
+        var(--secondary-blue), 
+        var(--accent-pink)) 1;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 204, 0, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(87, 197, 182, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(255, 107, 139, 0.1) 0%, transparent 50%);
+    animation: floatFestival 20s infinite linear alternate;
+}
+
+@keyframes floatFestival {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    margin-bottom: 2rem;
+    color: transparent;
+    background: linear-gradient(45deg, 
+        var(--primary-blue), 
+        var(--secondary-blue), 
+        var(--accent-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+    animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { filter: drop-shadow(0 0 10px rgba(87, 197, 182, 0.5)); }
+    to { filter: drop-shadow(0 0 20px rgba(255, 107, 139, 0.5)); }
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    color: var(--primary-blue);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+}
+
+/* Кнопка призыва к действию */
+.cta-button {
+    display: inline-block;
+    padding: 18px 45px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, 
+        var(--accent-orange), 
+        var(--accent-pink), 
+        var(--accent-purple));
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(255, 107, 139, 0.4);
+    animation: pulseCta 2s infinite;
+}
+
+@keyframes pulseCta {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        transparent);
+    transition: left 0.7s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 20px 40px rgba(255, 107, 139, 0.6);
+}
+
+/* Карточки с фестивальным дизайном */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin: 4rem 0;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 3px solid transparent;
+    z-index: 1;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, 
+        var(--accent-yellow), 
+        var(--accent-orange), 
+        var(--accent-pink), 
+        var(--accent-purple));
+    z-index: 2;
+}
+
+.feature-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        transparent 0%, 
+        rgba(255, 204, 0, 0.05) 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.feature-card:hover::after {
+    opacity: 1;
+}
+
+.feature-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    border-color: var(--secondary-blue);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: floatIcon 3s infinite ease-in-out;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.feature-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary-blue);
+    margin-bottom: 1.2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.feature-card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary-blue), var(--accent-yellow));
+}
+
+/* Секция видов рыбок */
+.species-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin: 3rem 0;
+}
+
+.species-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border: 3px solid transparent;
+}
+
+.species-card:hover {
+    transform: translateY(-15px) rotate(1deg);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-yellow);
+}
+
+/* Контейнер для изображения */
+.species-image {
+    height: 250px;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Стили для вставленных фотографий */
+.species-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.species-card:hover .species-image img {
+    transform: scale(1.15);
+}
+
+/* Если фотография не загрузилась - показываем заглушку */
+.species-image .placeholder {
+    color: white;
+    font-size: 1.8rem;
+    text-align: center;
+    padding: 1.5rem;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    display: none; /* Скрыто по умолчанию */
+}
+
+.species-image .placeholder small {
+    display: block;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+}
+
+/* Декоративная рамка для фотографий */
+.species-image::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 15px;
+    z-index: 2;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.species-card:hover .species-image::before {
+    border-color: var(--accent-yellow);
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+}
+
+/* Анимация сияния поверх фотографии */
+.species-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent);
+    transition: left 0.7s;
+}
+
+.species-card:hover .species-image::after {
+    left: 100%;
+}
+
+/* Информация о рыбке */
+.species-info {
+    padding: 2rem;
+    position: relative;
+}
+
+.species-info h4 {
+    color: var(--primary-blue);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.species-info h4::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange));
+    transition: width 0.4s ease;
+}
+
+.species-card:hover .species-info h4::after {
+    width: 100%;
+}
+
+.species-info p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Декоративная метка в углу карточки */
+.species-card::after {
+    content: 'NEW';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-pink));
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.4s ease;
+}
+
+.species-card:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .species-showcase {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+    
+    .species-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .species-showcase {
+        grid-template-columns: 1fr;
+    }
+    
+    .species-image {
+        height: 200px;
+    }
+    
+    .species-info {
+        padding: 1.5rem;
+    }
+    
+    .species-info h4 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Для того, чтобы фото не растягивалось, а показывалось полностью */
+.species-image img.contain {
+    object-fit: contain;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+}
+
+/* Для квадратных фотографий */
+.species-image.square {
+    width: 100%;
+    height: 0;
+    padding-bottom: 100%; /* Создаем квадрат */
+}
+
+.species-image.square img {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Аквариумы */
+.aquarium-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.aquarium-item {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 249, 250, 0.9));
+    padding: 2rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s ease;
+    border-left: 6px solid var(--accent-yellow);
+}
+
+.aquarium-item:hover {
+    transform: translateX(10px);
+    border-left-color: var(--accent-pink);
+}
+
+.aquarium-icon {
+    font-size: 3rem;
+    color: var(--secondary-blue);
+    flex-shrink: 0;
+}
+
+/* Форма контактов */
+.contact-form-container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 3rem;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95), 
+        rgba(248, 249, 250, 0.95));
+    border-radius: 30px;
+    box-shadow: var(--card-shadow);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-image: linear-gradient(45deg, 
+        var(--accent-yellow), 
+        var(--secondary-blue)) 1;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--primary-blue);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 1.2rem;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(87, 197, 182, 0.2);
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, 
+        var(--secondary-blue), 
+        var(--primary-blue));
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: block;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, 
+        var(--primary-blue), 
+        var(--secondary-blue));
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(26, 95, 122, 0.3);
+}
+
+/* Футер - Фестивальный стиль */
+.main-footer {
+    background: linear-gradient(135deg, 
+        var(--dark-bg) 0%, 
+        var(--primary-blue) 50%, 
+        var(--secondary-blue) 100%);
+    color: var(--text-light);
+    padding: 4rem 0 2rem;
+    margin-top: 6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, 
+        var(--accent-yellow), 
+        var(--accent-orange), 
+        var(--accent-pink), 
+        var(--accent-purple));
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h3 {
+    color: var(--accent-yellow);
+    margin-bottom: 1.8rem;
+    font-size: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange));
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 20px;
+}
+
+.footer-links li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-yellow);
+    transition: transform 0.3s;
+}
+
+.footer-links li:hover::before {
+    transform: translateX(5px);
+}
+
+.footer-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--accent-yellow);
+    transform: translateX(5px);
+}
+
+.social-links {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+}
+
+.social-icon:hover {
+    background: var(--accent-yellow);
+    color: var(--primary-blue);
+    transform: translateY(-5px) scale(1.1);
+    border-color: white;
+    box-shadow: 0 8px 20px rgba(255, 204, 0, 0.4);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 3rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Декоративные элементы */
+.decorative-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%23ffcc00"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="%23ff7a45"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%2357c5b6"/></svg>');
+    background-size: 1200px 100px;
+    opacity: 0.3;
+    animation: waveMove 20s linear infinite;
+}
+
+@keyframes waveMove {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 1200px; }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1rem;
+    }
+    
+    .main-nav ul {
+        justify-content: center;
+        gap: 0.8rem;
+    }
+    
+    .nav-link {
+        padding: 10px 18px;
+        font-size: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .page-section {
+        padding: 4rem 0;
+    }
+    
+    .contact-form-container {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.8rem;
+    }
+    
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .feature-card {
+        padding: 1.5rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Эффект параллакса для глубины */
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.1;
+    background-image: 
+        radial-gradient(circle at 20% 80%, var(--accent-yellow) 0%, transparent 10%),
+        radial-gradient(circle at 80% 20%, var(--accent-pink) 0%, transparent 10%),
+        radial-gradient(circle at 40% 40%, var(--secondary-blue) 0%, transparent 15%);
+    animation: floatBubbles 30s infinite linear;
+}
+
+@keyframes floatBubbles {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-100px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
